@@ -1,0 +1,11 @@
+# 忽略模型權重
+*.pt
+*.pth
+*.h5
+*.pkl
+
+# 忽略 Python 產生的暫存檔與虛擬環境
+__pycache__/
+*.pyc
+venv/
+.env

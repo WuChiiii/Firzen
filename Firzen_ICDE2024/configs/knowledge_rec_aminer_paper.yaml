@@ -1,0 +1,93 @@
+# Environment Settings for knowledge-aware recommendation models on Amazon_Beauty
+# CKE, KGAT, KGCN, KGNNLS, Firzen
+
+dataset: Aminer_paper
+data_path: /home/chichun/Documents/Frizen_exp/Firzen_ICDE2024/itemcoldstart/data/dataset
+
+# data config
+USER_ID_FIELD: user_id
+ITEM_ID_FIELD: item_id
+HEAD_ENTITY_ID_FIELD: head_id
+TAIL_ENTITY_ID_FIELD: tail_id
+RELATION_ID_FIELD: relation_id
+ENTITY_ID_FIELD: entity_id
+load_col:
+    inter: [user_id, item_id]
+    kg: [head_id, relation_id, tail_id]
+    link: [item_id, entity_id]
+user_inter_num_interval: "[0,inf)"
+item_inter_num_interval: "[0,inf)"
+
+# model config
+embedding_size: 32
+kg_embedding_size: 32
+feat_embedding_size: 32
+gnn_layers: [32, 32]        # ← 新增，必須與 embedding_size 一致
+aggregator_type: bi
+mess_dropout: 0.1
+reg_weights: [1e-02, 1e-02]
+model_cat_rate: 1.10
+id_cat_rate: 0.36
+enable_kg: True
+n_mm_layers: 1
+n_layers: 2
+knn_k: 10
+sparse: True
+feat_reg_decay: 1e-3
+cl_rate: 0.1
+regs: [1e-3]
+dropout: 0.1
+head_num: 4
+G_rate: 0.1
+G_drop1: 0.3
+G_drop2: 0.3
+gp_rate: 0.1
+real_data_tau: 1.0
+ui_pre_scale: 1.0
+T: 0.5
+tau: 0.5
+adj_momentum: 0.9
+mm_image_weight: 0.5
+aggr_mode: mean
+importance_momentum: 0.9
+user_graph_dict_file: user_graph_dict.npy
+
+# Training config
+train_batch_size: 128       # OOM 就繼續調小到 256
+eval_batch_size: 4
+
+# Training and evaluation config
+train_neg_sample_args:
+    distribution: uniform
+    sample_num: 1
+    sample_by: user
+
+valid_neg_sample_args:
+    distribution: uniform
+    sample_num: 99
+    sample_by: user
+
+test_neg_sample_args:
+    distribution: uniform
+    sample_num: 99
+    sample_by: user
+
+eval_args:
+  split: {'COLD':[0.8,0.1,0.1]}
+  order: RO
+  group_by: user
+  mode: uni99 #uni99 #full
+
+metrics: ['Recall', 'MRR', 'NDCG', 'Hit', 'Precision']
+topk: 10
+valid_metric: NDCG@10
+eval_handc: True #False
+save_dataset: False
+log_wandb: False
+
+# multi-modal features
+vision_feature_file: image_feat.npy
+text_feature_file: text_feat.npy
+mm_feature_file: mm_feat.npy
+
+benchmark_filename: ['train', 'valid', 'test']

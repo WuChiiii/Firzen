@@ -1,0 +1,250 @@
+Wed 13 May 2026 21:36:39 INFO  ['run_itemcoldstart.py', '--dataset=PaperRec', '--config_files=configs/knowledge_rec_paper.yaml']
+Wed 13 May 2026 21:36:39 INFO  
+General Hyper Parameters:
+gpu_id = 0
+use_gpu = True
+seed = 2025
+state = INFO
+reproducibility = True
+data_path = /home/chichun/Documents/Frizen_exp/Firzen_ICDE2024/itemcoldstart/data/dataset/PaperRec
+checkpoint_dir = saved
+show_progress = True
+save_dataset = False
+dataset_save_path = None
+save_dataloaders = False
+dataloaders_save_path = None
+log_wandb = False
+
+Training Hyper Parameters:
+epochs = 150
+train_batch_size = 2048
+learner = adam
+learning_rate = 0.001
+train_neg_sample_args = {'distribution': 'uniform', 'sample_num': 1, 'sample_by': 'user', 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}
+eval_step = 10
+stopping_step = 2
+clip_grad_norm = None
+weight_decay = 0.0
+loss_decimal_place = 4
+
+Evaluation Hyper Parameters:
+eval_args = {'split': {'COLD': [0.8, 0.1, 0.1]}, 'order': 'RO', 'group_by': 'user', 'mode': {'valid': 'uni99', 'test': 'uni99'}}
+repeatable = False
+metrics = ['Recall', 'MRR', 'NDCG', 'Hit', 'Precision']
+topk = [10]
+valid_metric = NDCG@10
+valid_metric_bigger = True
+eval_batch_size = 4096
+metric_decimal_place = 4
+
+Dataset Hyper Parameters:
+USER_ID_FIELD = user_id
+ITEM_ID_FIELD = item_id
+load_col = {'inter': ['user_id', 'item_id'], 'kg': ['head_id', 'relation_id', 'tail_id'], 'link': ['item_id', 'entity_id']}
+user_inter_num_interval = [0,inf)
+item_inter_num_interval = [0,inf)
+field_separator = 	
+seq_separator =  
+RATING_FIELD = rating
+TIME_FIELD = timestamp
+seq_len = None
+LABEL_FIELD = label
+threshold = None
+NEG_PREFIX = neg_
+unload_col = None
+unused_col = None
+additional_feat_suffix = None
+rm_dup_inter = None
+val_interval = None
+filter_inter_by_user_or_item = True
+alias_of_user_id = None
+alias_of_item_id = None
+alias_of_entity_id = None
+alias_of_relation_id = None
+preload_weight = None
+normalize_field = None
+normalize_all = None
+ITEM_LIST_LENGTH_FIELD = item_length
+LIST_SUFFIX = _list
+MAX_ITEM_LIST_LENGTH = 50
+POSITION_FIELD = position_id
+HEAD_ENTITY_ID_FIELD = head_id
+TAIL_ENTITY_ID_FIELD = tail_id
+RELATION_ID_FIELD = relation_id
+ENTITY_ID_FIELD = entity_id
+benchmark_filename = ['train', 'valid', 'test']
+
+Other Hyper Parameters: 
+worker = 0
+wandb_project = ColdStartItem
+shuffle = True
+require_pow = False
+enable_amp = False
+enable_scaler = False
+transform = None
+save_item2id_mapping = True
+time_output_path = saved/time_record.txt
+output_time = False
+normal_cold = False
+vision_feature_file = image_feat.npy
+text_feature_file = text_feat.npy
+user_graph_dict_file = user_graph_dict.npy
+embedding_size = 64
+feat_embedding_size = 64
+req_training = True
+kg_embedding_size = 64
+gnn_layers = [64]
+mess_dropout = 0.1
+aggregator_type = bi
+model_cat_rate = 1.1
+id_cat_rate = 0.36
+head_num = 4
+weight_size = [64, 64]
+G_rate = 0.0001
+G_drop1 = 0.31
+G_drop2 = 0.5
+gp_rate = 1
+real_data_tau = 0.005
+ui_pre_scale = 100
+D_lr = 0.0003
+learning_rate_scheduler = [1.0, 50]
+use_neg_sampling = True
+use_full_sampling = False
+dropout = 0.2
+sparse = 1
+feat_reg_decay = 1e-05
+cl_rate = 0.03
+regs = [1e-05, 1e-05, 0.01]
+T = 100
+tau = 0.5
+m_topk_rate = 0.0001
+log_log_scale = 1e-05
+adj_momentum = 0.99
+importance_momentum = 0.99
+n_mm_layers = 1
+n_layers = 2
+knn_k = 10
+mm_image_weight = 0.1
+aggr_mode = ['add']
+reg_weight = 0.001
+saved_entity_emb = False
+train_mode = KG
+eval_handc = True
+numerical_features = []
+discretization = None
+kg_reverse_r = False
+entity_kg_num_interval = [0,inf)
+relation_kg_num_interval = [0,inf)
+MODEL_TYPE = ModelType.KNOWLEDGE
+reg_weights = [0.01, 0.01]
+enable_kg = True
+valid_neg_sample_args = {'distribution': 'uniform', 'sample_num': 99}
+test_neg_sample_args = {'distribution': 'uniform', 'sample_num': 99}
+mm_feature_file = mm_feat.npy
+MODEL_INPUT_TYPE = InputType.PAIRWISE
+eval_type = EvaluatorType.RANKING
+single_spec = True
+local_rank = 0
+device = cuda
+
+
+Wed 13 May 2026 21:36:40 INFO  PaperRec
+The number of users: 4025
+Average actions of users: 23.556908548707753
+The number of items: 18874
+Average actions of items: 5.022677899644996
+The number of inters: 94793
+The sparsity of the dataset: 99.87521958302098%
+Remain Fields: ['entity_id', 'user_id', 'item_id', 'head_id', 'relation_id', 'tail_id']
+The number of entities: 90087
+The number of relations: 10
+The number of triples: 393868
+The number of items that have been linked to KG: 18873
+Wed 13 May 2026 21:36:40 INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'uniform', 'sample_num': 1, 'sample_by': 'user', 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}]
+Wed 13 May 2026 21:36:40 INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'COLD': [0.8, 0.1, 0.1]}, 'order': 'RO', 'group_by': 'user', 'mode': {'valid': 'uni99', 'test': 'uni99'}}]
+Wed 13 May 2026 21:37:58 INFO  epoch 0 training [time: 76.73s, total_time: 76.73s, train_loss1: 26.8657, train_loss2: 84.7573]
+Wed 13 May 2026 21:39:13 INFO  epoch 1 training [time: 74.49s, total_time: 151.22s, train_loss1: 19.2821, train_loss2: 29.9177]
+Wed 13 May 2026 21:40:28 INFO  epoch 2 training [time: 74.92s, total_time: 226.14s, train_loss1: 16.5987, train_loss2: 19.5366]
+Wed 13 May 2026 21:41:43 INFO  epoch 3 training [time: 75.18s, total_time: 301.32s, train_loss1: 15.8011, train_loss2: 14.6753]
+Wed 13 May 2026 21:42:58 INFO  epoch 4 training [time: 75.42s, total_time: 376.74s, train_loss1: 15.2673, train_loss2: 11.6021]
+Wed 13 May 2026 21:44:14 INFO  epoch 5 training [time: 75.34s, total_time: 452.08s, train_loss1: 14.9644, train_loss2: 9.8655]
+Wed 13 May 2026 21:45:27 INFO  epoch 6 training [time: 73.69s, total_time: 525.77s, train_loss1: 14.7296, train_loss2: 8.5827]
+Wed 13 May 2026 21:46:42 INFO  epoch 7 training [time: 74.28s, total_time: 600.05s, train_loss1: 14.6206, train_loss2: 7.6833]
+Wed 13 May 2026 21:47:56 INFO  epoch 8 training [time: 74.73s, total_time: 674.77s, train_loss1: 14.5793, train_loss2: 7.2957]
+Wed 13 May 2026 21:49:10 INFO  epoch 9 training [time: 73.96s, total_time: 748.73s, train_loss1: 14.5307, train_loss2: 6.8493]
+Wed 13 May 2026 21:49:19 INFO  epoch 9 evaluating [time: 8.30s, valid_score: 0.490300]
+Wed 13 May 2026 21:49:19 INFO  valid result: 
+recall@10 : 0.6086    mrr@10 : 0.5349    ndcg@10 : 0.4903    hit@10 : 0.8311    precision@10 : 0.1598
+valid result (hot): 
+
+valid result (cold): 
+recall@10 : 0.6109    mrr@10 : 0.5392    ndcg@10 : 0.4943    hit@10 : 0.8299    precision@10 : 0.1593
+Wed 13 May 2026 21:49:20 INFO  Saving current: saved/Firzen-May-13-2026_21-36-42.pth
+Wed 13 May 2026 21:50:35 INFO  epoch 10 training [time: 74.83s, total_time: 823.57s, train_loss1: 14.4988, train_loss2: 6.4412]
+Wed 13 May 2026 21:51:50 INFO  epoch 11 training [time: 74.97s, total_time: 898.53s, train_loss1: 14.5273, train_loss2: 6.1404]
+Wed 13 May 2026 21:53:05 INFO  epoch 12 training [time: 75.43s, total_time: 973.97s, train_loss1: 14.4568, train_loss2: 6.1108]
+Wed 13 May 2026 21:54:21 INFO  epoch 13 training [time: 75.61s, total_time: 1049.57s, train_loss1: 14.4197, train_loss2: 5.7840]
+Wed 13 May 2026 21:55:36 INFO  epoch 14 training [time: 75.66s, total_time: 1125.23s, train_loss1: 14.4148, train_loss2: 5.6903]
+Wed 13 May 2026 21:56:52 INFO  epoch 15 training [time: 75.68s, total_time: 1200.91s, train_loss1: 14.4069, train_loss2: 5.3444]
+Wed 13 May 2026 21:58:08 INFO  epoch 16 training [time: 75.62s, total_time: 1276.52s, train_loss1: 14.4028, train_loss2: 5.3218]
+Wed 13 May 2026 21:59:23 INFO  epoch 17 training [time: 75.12s, total_time: 1351.65s, train_loss1: 14.3748, train_loss2: 5.2408]
+Wed 13 May 2026 22:00:38 INFO  epoch 18 training [time: 74.72s, total_time: 1426.36s, train_loss1: 14.3771, train_loss2: 4.9556]
+Wed 13 May 2026 22:01:52 INFO  epoch 19 training [time: 74.66s, total_time: 1501.02s, train_loss1: 14.3520, train_loss2: 4.9228]
+Wed 13 May 2026 22:02:01 INFO  epoch 19 evaluating [time: 8.31s, valid_score: 0.484600]
+Wed 13 May 2026 22:02:01 INFO  valid result: 
+recall@10 : 0.5935    mrr@10 : 0.5441    ndcg@10 : 0.4846    hit@10 : 0.8224    precision@10 : 0.1552
+valid result (hot): 
+
+valid result (cold): 
+recall@10 : 0.596    mrr@10 : 0.5408    ndcg@10 : 0.4837    hit@10 : 0.8286    precision@10 : 0.1555
+Wed 13 May 2026 22:03:15 INFO  epoch 20 training [time: 74.96s, total_time: 1575.99s, train_loss1: 14.3539, train_loss2: 4.9058]
+Wed 13 May 2026 22:04:31 INFO  epoch 21 training [time: 75.23s, total_time: 1651.22s, train_loss1: 14.3460, train_loss2: 4.6368]
+Wed 13 May 2026 22:05:46 INFO  epoch 22 training [time: 75.31s, total_time: 1726.53s, train_loss1: 14.3451, train_loss2: 4.3705]
+Wed 13 May 2026 22:07:01 INFO  epoch 23 training [time: 74.73s, total_time: 1801.26s, train_loss1: 14.3339, train_loss2: 4.2807]
+Wed 13 May 2026 22:08:16 INFO  epoch 24 training [time: 74.75s, total_time: 1876.01s, train_loss1: 14.3267, train_loss2: 4.0932]
+Wed 13 May 2026 22:09:30 INFO  epoch 25 training [time: 74.58s, total_time: 1950.60s, train_loss1: 14.3154, train_loss2: 4.0993]
+Wed 13 May 2026 22:10:44 INFO  epoch 26 training [time: 74.17s, total_time: 2024.77s, train_loss1: 14.3067, train_loss2: 4.1816]
+Wed 13 May 2026 22:11:58 INFO  epoch 27 training [time: 74.12s, total_time: 2098.89s, train_loss1: 14.3067, train_loss2: 3.9416]
+Wed 13 May 2026 22:13:13 INFO  epoch 28 training [time: 74.47s, total_time: 2173.35s, train_loss1: 14.2995, train_loss2: 3.8826]
+Wed 13 May 2026 22:14:27 INFO  epoch 29 training [time: 74.57s, total_time: 2247.92s, train_loss1: 14.3136, train_loss2: 3.7613]
+Wed 13 May 2026 22:14:36 INFO  epoch 29 evaluating [time: 8.66s, valid_score: 0.472700]
+Wed 13 May 2026 22:14:36 INFO  valid result: 
+recall@10 : 0.5793    mrr@10 : 0.5284    ndcg@10 : 0.4727    hit@10 : 0.8145    precision@10 : 0.1505
+valid result (hot): 
+
+valid result (cold): 
+recall@10 : 0.577    mrr@10 : 0.5275    ndcg@10 : 0.4715    hit@10 : 0.8103    precision@10 : 0.1497
+Wed 13 May 2026 22:15:50 INFO  epoch 30 training [time: 74.38s, total_time: 2322.30s, train_loss1: 14.2971, train_loss2: 3.5100]
+Wed 13 May 2026 22:17:05 INFO  epoch 31 training [time: 74.57s, total_time: 2396.87s, train_loss1: 14.2823, train_loss2: 3.5800]
+Wed 13 May 2026 22:18:20 INFO  epoch 32 training [time: 74.62s, total_time: 2471.50s, train_loss1: 14.2813, train_loss2: 3.4054]
+Wed 13 May 2026 22:19:34 INFO  epoch 33 training [time: 74.39s, total_time: 2545.88s, train_loss1: 14.2821, train_loss2: 3.4759]
+Wed 13 May 2026 22:20:48 INFO  epoch 34 training [time: 73.92s, total_time: 2619.80s, train_loss1: 14.2844, train_loss2: 3.2180]
+Wed 13 May 2026 22:22:02 INFO  epoch 35 training [time: 73.91s, total_time: 2693.71s, train_loss1: 14.2800, train_loss2: 3.2950]
+Wed 13 May 2026 22:23:16 INFO  epoch 36 training [time: 74.27s, total_time: 2767.98s, train_loss1: 14.2779, train_loss2: 3.2640]
+Wed 13 May 2026 22:24:31 INFO  epoch 37 training [time: 74.53s, total_time: 2842.51s, train_loss1: 14.2787, train_loss2: 3.2035]
+Wed 13 May 2026 22:25:45 INFO  epoch 38 training [time: 74.58s, total_time: 2917.09s, train_loss1: 14.2755, train_loss2: 3.1412]
+Wed 13 May 2026 22:27:00 INFO  epoch 39 training [time: 74.51s, total_time: 2991.60s, train_loss1: 14.2718, train_loss2: 3.0388]
+Wed 13 May 2026 22:27:08 INFO  epoch 39 evaluating [time: 8.66s, valid_score: 0.477300]
+Wed 13 May 2026 22:27:08 INFO  valid result: 
+recall@10 : 0.5782    mrr@10 : 0.5377    ndcg@10 : 0.4773    hit@10 : 0.8107    precision@10 : 0.1516
+valid result (hot): 
+
+valid result (cold): 
+recall@10 : 0.5791    mrr@10 : 0.5332    ndcg@10 : 0.4756    hit@10 : 0.8128    precision@10 : 0.1522
+Wed 13 May 2026 22:27:08 INFO  Finished training, best eval result in epoch 9
+Wed 13 May 2026 22:27:09 INFO  Loading model structure and parameters from saved/Firzen-May-13-2026_21-36-42.pth
+Wed 13 May 2026 22:27:11 INFO  Loading model structure and parameters from saved/Firzen-May-13-2026_21-36-42.pth
+Wed 13 May 2026 22:27:17 INFO  The running environment of this training is as follows:
++-------------+-----------------+
+| Environment |      Usage      |
++=============+=================+
+| CPU         |     18.30 %     |
++-------------+-----------------+
+| GPU         | 10.42 G/11.63 G |
++-------------+-----------------+
+| Memory      | 3.13 G/30.50 G  |
++-------------+-----------------+
+Wed 13 May 2026 22:27:17 INFO  best valid : OrderedDict([('recall@10', 0.6086), ('mrr@10', 0.5349), ('ndcg@10', 0.4903), ('hit@10', 0.8311), ('precision@10', 0.1598)])
+Wed 13 May 2026 22:27:17 INFO  test result: OrderedDict([('recall@10', 0.5292), ('mrr@10', 0.5113), ('ndcg@10', 0.4408), ('hit@10', 0.786), ('precision@10', 0.158)])
+Wed 13 May 2026 22:27:17 INFO  test result (hot): None
+Wed 13 May 2026 22:27:17 INFO  test result (cold): OrderedDict([('recall@10', 0.5166), ('mrr@10', 0.5103), ('ndcg@10', 0.4362), ('hit@10', 0.7698), ('precision@10', 0.1547)])
